@@ -1,8 +1,6 @@
 module github.com/mwuertinger/sensorbox/server
 
-go 1.21
-
-toolchain go1.23.0
+go 1.27.4
 
 require (
 	contrib.go.opencensus.io/exporter/prometheus v0.4.2
