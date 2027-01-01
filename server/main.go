@@ -173,14 +173,13 @@ func (app *application) handleRequest(request *pb.Request) (*pb.Response, error)
 }
 
 func (app *application) processMeasurements(request *pb.Request, dev Device, devId int) {
-	// Add must happen before the goroutine is started, otherwise Wait() in main() may miss it.
-	app.wg.Add(1)
-	go func() {
-		defer app.wg.Done()
+	// wg.Go calls Add before the goroutine starts, so a shutdown's wg.Wait
+	// cannot miss it (Add inside the goroutine raced with Wait).
+	app.wg.Go(func() {
 		if err := app.writeToInflux(dev.Location, request.Measurement); err != nil {
 			log.Printf("write to influx (dev %d): %v", devId, err)
 		}
-	}()
+	})
 }
 
 // writeToInflux writes measurements to InfluxDB
