@@ -1,8 +1,5 @@
 module github.com/mwuertinger/sensorbox/config-tool
 
-go 1.27.4
+go 1.27.5
 
-require (
-	github.com/golang/protobuf v1.4.3
-	google.golang.org/protobuf v1.25.0
-)
+require google.golang.org/protobuf v1.36.12
